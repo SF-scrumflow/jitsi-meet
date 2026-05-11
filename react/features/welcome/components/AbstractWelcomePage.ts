@@ -1,5 +1,3 @@
-// @ts-expect-error
-import { generateRoomWithoutSeparator } from '@jitsi/js-utils/random';
 import { Component } from 'react';
 import { WithTranslation } from 'react-i18next';
 
@@ -61,17 +59,11 @@ export interface IProps extends WithTranslation {
 
 interface IState {
     _fieldFocused?: boolean;
-    animateTimeoutId?: number;
-    generateRoomNames?: string;
-    generatedRoomName: string;
-    hintBoxAnimation?: any;
     insecureRoomName: boolean;
     isSettingsScreenFocused?: boolean;
     joining: boolean;
     room: string;
-    roomNameInputAnimation?: any;
     roomPlaceholder: string;
-    updateTimeoutId?: number;
 }
 
 /**
@@ -86,28 +78,17 @@ export class AbstractWelcomePage<P extends IProps> extends Component<P, IState> 
      * Save room name into component's local state.
      *
      * @type {Object}
-     * @property {number|null} animateTimeoutId - Identifier of the letter
-     * animation timeout.
-     * @property {string} generatedRoomName - Automatically generated room name.
      * @property {string} room - Room name.
      * @property {string} roomPlaceholder - Room placeholder that's used as a
      * placeholder for input.
-     * @property {number|null} updateTimeoutId - Identifier of the timeout
-     * updating the generated room name.
      */
     override state: IState = {
-        animateTimeoutId: undefined,
-        generatedRoomName: '',
-        generateRoomNames: undefined,
         insecureRoomName: false,
         joining: false,
         room: '',
-        roomPlaceholder: '',
-        updateTimeoutId: undefined,
+        roomPlaceholder: 'Ex: Daily do Time',
         _fieldFocused: false,
-        isSettingsScreenFocused: false,
-        roomNameInputAnimation: 0,
-        hintBoxAnimation: 0
+        isSettingsScreenFocused: false
     };
 
     /**
@@ -120,12 +101,9 @@ export class AbstractWelcomePage<P extends IProps> extends Component<P, IState> 
         super(props);
 
         // Bind event handlers so they are only bound once per instance.
-        this._animateRoomNameChanging
-            = this._animateRoomNameChanging.bind(this);
         this._onJoin = this._onJoin.bind(this);
         this._onRoomChange = this._onRoomChange.bind(this);
         this._renderInsecureRoomNameWarning = this._renderInsecureRoomNameWarning.bind(this);
-        this._updateRoomName = this._updateRoomName.bind(this);
     }
 
     /**
@@ -146,46 +124,7 @@ export class AbstractWelcomePage<P extends IProps> extends Component<P, IState> 
      * @inheritdoc
      */
     override componentWillUnmount() {
-        this._clearTimeouts();
         this._mounted = false;
-    }
-
-    /**
-     * Animates the changing of the room name.
-     *
-     * @param {string} word - The part of room name that should be added to
-     * placeholder.
-     * @private
-     * @returns {void}
-     */
-    _animateRoomNameChanging(word: string) {
-        let animateTimeoutId;
-        const roomPlaceholder = this.state.roomPlaceholder + word.substr(0, 1);
-
-        if (word.length > 1) {
-            animateTimeoutId
-                = window.setTimeout(
-                    () => {
-                        this._animateRoomNameChanging(
-                            word.substring(1, word.length));
-                    },
-                    70);
-        }
-        this.setState({
-            animateTimeoutId,
-            roomPlaceholder
-        });
-    }
-
-    /**
-     * Method that clears timeouts for animations and updates of room name.
-     *
-     * @private
-     * @returns {void}
-     */
-    _clearTimeouts() {
-        this.state.animateTimeoutId && clearTimeout(this.state.animateTimeoutId);
-        this.state.updateTimeoutId && clearTimeout(this.state.updateTimeoutId);
     }
 
     /**
@@ -205,11 +144,11 @@ export class AbstractWelcomePage<P extends IProps> extends Component<P, IState> 
      * @returns {void}
      */
     _onJoin() {
-        const room = this.state.room || this.state.generatedRoomName;
+        const room = this.state.room;
 
         sendAnalytics(
             createWelcomePageEvent('clicked', 'joinButton', {
-                isGenerated: !this.state.room,
+                isGenerated: false,
                 room
             }));
 
@@ -252,28 +191,6 @@ export class AbstractWelcomePage<P extends IProps> extends Component<P, IState> 
         }
 
         return null;
-    }
-
-    /**
-     * Triggers the generation of a new room name and initiates an animation of
-     * its changing.
-     *
-     * @protected
-     * @returns {void}
-     */
-    _updateRoomName() {
-        const generatedRoomName = generateRoomWithoutSeparator();
-        const roomPlaceholder = '';
-        const updateTimeoutId = window.setTimeout(this._updateRoomName, 10000);
-
-        this._clearTimeouts();
-        this.setState(
-            {
-                generatedRoomName,
-                roomPlaceholder,
-                updateTimeoutId
-            },
-            () => this._animateRoomNameChanging(generatedRoomName));
     }
 }
 

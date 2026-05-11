@@ -364,7 +364,7 @@ export const config: WebdriverIO.MultiremoteConfig = {
     async beforeSession(c, capabilities_, spec, cid) {
         const originalBefore = c.before;
 
-        if (spec && spec.length == 1) {
+        if (spec?.length == 1) {
             const testFilePath = spec[0].replace(/^file:\/\//, '');
             const testProperties = await getTestProperties(testFilePath);
 

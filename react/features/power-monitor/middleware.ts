@@ -28,7 +28,7 @@ MiddlewareRegistry.register(store => next => action => {
         });
 
         transport.on('event', (event: { event: string; name: string; }) => {
-            if (event && event.name === 'power-monitor' && event.event === 'suspend') {
+            if (event?.name === 'power-monitor' && event.event === 'suspend') {
 
                 dispatch(suspendDetected());
 

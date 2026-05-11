@@ -115,7 +115,7 @@ function _mapStateToProps(state: IReduxState, ownProps: any) {
     return {
         _showAudioMutedIndicator: isAudioMuted && audio,
         _showModeratorIndicator:
-            !disableModeratorIndicator && participant && participant.role === PARTICIPANT_ROLE.MODERATOR && moderator,
+            !disableModeratorIndicator && participant?.role === PARTICIPANT_ROLE.MODERATOR && moderator,
         _showScreenShareIndicator: isScreenSharing && screenshare
     };
 }

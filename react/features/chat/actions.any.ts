@@ -352,7 +352,7 @@ export function handleLobbyChatInitialized(participantId: string) {
         const lobbyLocalId = conference?.myLobbyUserId();
 
 
-        if (lobbyMessageRecipient && lobbyMessageRecipient.id === participantId) {
+        if (lobbyMessageRecipient?.id === participantId) {
             return dispatch(setLobbyChatActiveState(true));
         }
 

@@ -836,7 +836,7 @@ function _swallowConferenceLeft({ getState }: IStore, action: AnyAction, { url }
 
     url
         && forEachConference(getState, (conference, conferenceURL) => {
-            if (conferenceURL && conferenceURL.toString() === url) {
+            if (conferenceURL?.toString() === url) {
                 swallowConferenceLeft = true;
             }
 

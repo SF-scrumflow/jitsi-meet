@@ -78,7 +78,7 @@ function checkScreenshot(imageBitmap: ImageBitmap) {
         return;
     }
 
-    if (!storedImageData || imageData.data.length !== storedImageData.data.length) {
+    if (imageData.data.length !== storedImageData?.data.length) {
         sendBlob(imageData);
 
         return;

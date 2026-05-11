@@ -7,7 +7,6 @@ import Icon from '../../base/icons/components/Icon';
 import { IconWarning } from '../../base/icons/svg';
 import Watermarks from '../../base/react/components/web/Watermarks';
 import getUnsafeRoomText from '../../base/util/getUnsafeRoomText.web';
-import CalendarList from '../../calendar-sync/components/CalendarList.web';
 import RecentList from '../../recent-list/components/RecentList.web';
 import SettingsButton from '../../settings/components/web/SettingsButton';
 import { SETTINGS_TABS } from '../../settings/constants';
@@ -46,28 +45,15 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
         _room: ''
     };
 
-    /**
-     * Initializes a new WelcomePage instance.
-     *
-     * @param {Object} props - The read-only properties with which the new
-     * instance is to be initialized.
-     */
     constructor(props: IProps) {
         super(props);
 
-        this.state = {
-            ...this.state,
-
-            generateRoomNames:
-                interfaceConfig.GENERATE_ROOMNAMES_ON_WELCOME_PAGE
-        };
-
         /**
-      * Used To display a warning massage if the title input has no allow character.
-      *
-      * @private
-      * @type {boolean}
-      */
+         * Used To display a warning massage if the title input has no allow character.
+         *
+         * @private
+         * @type {boolean}
+         */
         this._titleHasNotAllowCharacter = false;
 
         /**
@@ -145,11 +131,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
         super.componentDidMount();
 
         document.body.classList.add('welcome-page');
-        document.title = interfaceConfig.APP_NAME;
-
-        if (this.state.generateRoomNames) {
-            this._updateRoomName();
-        }
+        document.title = 'Scrumflow Meet';
 
         if (this._shouldShowAdditionalContent()) {
             this._additionalContentRef?.appendChild(
@@ -189,7 +171,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
      */
     override render() {
         const { _moderatedRoomServiceUrl, t } = this.props;
-        const { DEFAULT_WELCOME_PAGE_LOGO_URL, DISPLAY_WELCOME_FOOTER } = interfaceConfig;
+        const { DISPLAY_WELCOME_FOOTER } = interfaceConfig;
         const showAdditionalCard = this._shouldShowAdditionalCard();
         const showAdditionalContent = this._shouldShowAdditionalContent();
         const showAdditionalToolbarContent = this._shouldShowAdditionalToolbarContent();
@@ -206,7 +188,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                         <div className = 'header-watermark-container'>
                             <div className = 'welcome-watermark'>
                                 <Watermarks
-                                    defaultJitsiLogoURL = { DEFAULT_WELCOME_PAGE_LOGO_URL }
+                                    defaultJitsiLogoURL = { 'https://scrumflow.com.br/brand-assets/logoWhite.png' }
                                     noMargins = { true } />
                             </div>
                         </div>
@@ -246,16 +228,28 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                                     </form>
                                 </div>
 
-                                <button
-                                    aria-disabled = 'false'
-                                    aria-label = 'Start meeting'
-                                    className = 'welcome-page-button'
-                                    id = 'enter_room_button'
-                                    onClick = { this._onFormSubmit }
-                                    tabIndex = { 0 }
-                                    type = 'button'>
-                                    {t('welcomepage.startMeeting')}
-                                </button>
+                                <div className = 'welcome-buttons-container'>
+                                    <button
+                                        aria-disabled = 'false'
+                                        aria-label = 'Start meeting'
+                                        className = 'welcome-page-button primary'
+                                        id = 'enter_room_button'
+                                        onClick = { this._onFormSubmit }
+                                        tabIndex = { 0 }
+                                        type = 'button'>
+                                        {t('welcomepage.startMeeting')}
+                                    </button>
+                                    <button
+                                        aria-disabled = 'false'
+                                        aria-label = 'Join meeting'
+                                        className = 'welcome-page-button secondary'
+                                        id = 'join_room_button'
+                                        onClick = { this._onFormSubmit }
+                                        tabIndex = { 0 }
+                                        type = 'button'>
+                                        {t('welcomepage.joinMeeting')}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         {this._titleHasNotAllowCharacter && (
@@ -414,8 +408,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
     }
 
     /**
-     * Renders tabs to show previous meetings and upcoming calendar events. The
-     * tabs are purposefully hidden on mobile browsers.
+     * Renders tabs to show recent meetings.
      *
      * @returns {ReactElement|null}
      */
@@ -424,22 +417,14 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
             return null;
         }
 
-        const { _calendarEnabled, _recentListEnabled, t } = this.props;
+        const { _recentListEnabled, t } = this.props;
 
         const tabs = [];
-
-        if (_calendarEnabled) {
-            tabs.push({
-                id: 'calendar',
-                label: t('welcomepage.upcomingMeetings'),
-                content: <CalendarList />
-            });
-        }
 
         if (_recentListEnabled) {
             tabs.push({
                 id: 'recent',
-                label: t('welcomepage.recentMeetings'),
+                label: 'Reuniões recentes',
                 content: <RecentList />
             });
         }

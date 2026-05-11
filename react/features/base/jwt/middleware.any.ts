@@ -210,7 +210,7 @@ function _setJWT(store: IStore, next: Function, action: AnyAction) {
                             features });
 
                     // eslint-disable-next-line max-depth
-                    if (context.user && context.user.role === 'visitor') {
+                    if (context.user?.role === 'visitor') {
                         action.preferVisitor = true;
                     }
                 } else if (jwtPayload.name || jwtPayload.picture || jwtPayload.email) {

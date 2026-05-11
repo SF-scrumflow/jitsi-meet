@@ -200,9 +200,7 @@ class LoginDialog extends Component<IProps, IState> {
                 // ones which the user sees.
                 const { credentials } = error;
 
-                if (credentials
-                        && credentials.jid
-                            === toJid(
+                if (credentials?.jid === toJid(
                                 this.state.username,
                                 this.props._configHosts ?? {})
                         && credentials.password === this.state.password) {

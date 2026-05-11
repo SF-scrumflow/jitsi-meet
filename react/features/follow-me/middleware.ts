@@ -119,7 +119,7 @@ function _onFollowMeCommand(attributes: any = {}, id: string, store: IStore) {
         // As this participant is not stored in redux store we do the checks on the JitsiParticipant from lib-jitsi-meet
         const participant = conference?.getParticipantById(id);
 
-        if (!iAmRecorder || !participant || participant.getRole() !== 'moderator'
+        if (!iAmRecorder || participant?.getRole() !== 'moderator'
             || !participant.isHiddenFromRecorder()) {
             logger.warn('Something went wrong with follow-me command');
 

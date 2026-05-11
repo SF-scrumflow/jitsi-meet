@@ -175,8 +175,7 @@ MiddlewareRegistry.register(store => next => action => {
                 for (const track of localTracks) {
                     // Always add the audio track on Safari because of a known issue where audio playout doesn't happen
                     // if the user joins audio and video muted.
-                    if ((track.muted && !(browser.isWebKitBased() && track.jitsiTrack
-                            && track.jitsiTrack.getType() === MEDIA_TYPE.AUDIO)) || iAmVisitor(state)) {
+                    if ((track.muted && !(browser.isWebKitBased() && track.jitsiTrack?.getType() === MEDIA_TYPE.AUDIO)) || iAmVisitor(state)) {
                         trackReplacePromises.push(dispatch(replaceLocalTrack(track.jitsiTrack, null))
                             .catch((error: any) => {
                                 logger.error(`Failed to replace local track (${track.jitsiTrack}) with null: ${error}`);

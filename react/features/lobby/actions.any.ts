@@ -376,7 +376,7 @@ export function updateLobbyParticipantOnLeave(participantId: string) {
         const { lobbyMessageRecipient } = state['features/chat'];
         const { conference } = state['features/base/conference'];
 
-        if (knocking && lobbyMessageRecipient && lobbyMessageRecipient.id === participantId) {
+        if (knocking && lobbyMessageRecipient?.id === participantId) {
             return dispatch(removeLobbyChatParticipant(true));
         }
 

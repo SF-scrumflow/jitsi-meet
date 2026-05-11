@@ -198,7 +198,7 @@ export const microsoftCalendarApi = {
              * @returns {void}
              */
             function handleAuth({ data }: any) {
-                if (!data || data.type !== 'ms-login') {
+                if (data?.type !== 'ms-login') {
                     return;
                 }
 

@@ -190,9 +190,8 @@ class LoginDialog extends Component<IProps, IState> {
             if (name === JitsiConnectionErrors.PASSWORD_REQUIRED) {
                 const { credentials } = error;
 
-                if (credentials
-                    && credentials.jid === toJid(username, configHosts ?? { authdomain: '',
-                        domain: '' })
+                if (credentials?.jid === toJid(username, configHosts ?? { authdomain: '',
+                    domain: '' })
                     && credentials.password === password) {
                     messageKey = 'dialog.incorrectPassword';
                 }

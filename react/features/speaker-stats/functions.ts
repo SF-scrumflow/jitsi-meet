@@ -157,7 +157,7 @@ function getEnhancedStatsForOrdering(state: IReduxState, stats: ISpeakerStats, o
             if (orderConfig.includes('role')) {
                 const participant = getParticipantById(state, stats[id].getUserId());
 
-                stats[id].isModerator = participant && participant.role === PARTICIPANT_ROLE.MODERATOR;
+                stats[id].isModerator = participant?.role === PARTICIPANT_ROLE.MODERATOR;
             }
         }
     }

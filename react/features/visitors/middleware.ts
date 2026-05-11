@@ -99,7 +99,7 @@ MiddlewareRegistry.register(({ dispatch, getState }) => next => action => {
                 const participantById = getParticipantById(getState, msg.actor);
                 const localParticipant = getLocalParticipant(getState);
 
-                if (localParticipant && localParticipant.id === msg.id) {
+                if (localParticipant?.id === msg.id) {
                     // handle demote
                     dispatch(disconnect(true))
                         .then(() => {

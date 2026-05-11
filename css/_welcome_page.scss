@@ -216,6 +216,12 @@ body.welcome-page {
         }
     }
 
+    .welcome-buttons-container {
+        display: flex;
+        gap: 12px;
+        flex-direction: column;
+    }
+
     .welcome-page-button {
         border: 0;
         font-size: 0.875rem;
@@ -231,6 +237,17 @@ body.welcome-page {
 
         &:hover {
             background-color: $welcomePageButtonHoverBg;
+        }
+
+        &.primary {
+            background: #007bff;
+        }
+
+        &.secondary {
+            background: #6c757d;
+            &:hover {
+                background-color: #5a6268;
+            }
         }
     }
 

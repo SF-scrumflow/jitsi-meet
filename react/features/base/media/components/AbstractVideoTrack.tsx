@@ -106,8 +106,7 @@ export default class AbstractVideoTrack<P extends IProps> extends Component<P> {
         const zoomEnabled
             = this.props.zoomEnabled
                 && stream
-                && videoTrack
-                && videoTrack.videoType === 'desktop';
+                && videoTrack?.videoType === 'desktop';
 
         return (
             <Video

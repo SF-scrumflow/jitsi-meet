@@ -140,7 +140,7 @@ class ChatInput extends Component<IProps, IState> {
     override componentDidMount() {
         if (isMobileBrowser()) {
             // Ensure textarea is not focused when opening chat on mobile browser.
-            this._textArea?.current && this._textArea.current.blur();
+            this._textArea?.current?.blur();
         } else {
             this._focus();
         }
@@ -218,7 +218,7 @@ class ChatInput extends Component<IProps, IState> {
      * @returns {void}
      */
     _focus() {
-        this._textArea?.current && this._textArea.current.focus();
+        this._textArea?.current?.focus();
     }
 
     /**

@@ -561,7 +561,7 @@ export function sendLocalParticipant(
         value: email
     });
 
-    if (features && features['screen-sharing'] === 'true') {
+    if (features?.['screen-sharing'] === 'true') {
         conference?.setLocalParticipantProperty('features_screen-sharing', true);
     }
 

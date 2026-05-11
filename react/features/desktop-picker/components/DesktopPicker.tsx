@@ -241,8 +241,7 @@ class DesktopPicker extends PureComponent<IProps, IState> {
          * 2) Tab change.
          * 3) The selected source is no longer available.
          */
-        if (!selectedSource // scenario 1)
-                || selectedSource.type !== currentSelectedTab // scenario 2)
+        if (selectedSource?.type !== currentSelectedTab // scenario 2)
                 || !sources[currentSelectedTab].some( // scenario 3)
                         (source: any) => source.id === selectedSource.id)) {
             return {

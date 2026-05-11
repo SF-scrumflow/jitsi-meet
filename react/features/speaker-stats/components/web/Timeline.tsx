@@ -132,8 +132,7 @@ const Timeline = ({ faceLandmarks }: IProps) => {
         }
     }, [ dispatch, addToOffset ]);
 
-    const hideStartAndEndSegments = useCallback(() => leftCut && rightCut
-                    && leftCut.faceExpression === rightCut.faceExpression
+    const hideStartAndEndSegments = useCallback(() => leftCut && leftCut.faceExpression === rightCut?.faceExpression
                     && !segments.length,
     [ leftCut, rightCut, segments ]);
 

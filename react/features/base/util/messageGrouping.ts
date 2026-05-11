@@ -64,7 +64,7 @@ export function groupMessagesBySender<T extends IGroupableMessage>(
     let currentGroup: IMessageGroup<T> | null = null;
 
     for (const message of messages) {
-        if (!currentGroup || currentGroup.senderId !== message.participantId) {
+        if (currentGroup?.senderId !== message.participantId) {
             currentGroup = {
                 messages: [ message ],
                 senderId: message.participantId

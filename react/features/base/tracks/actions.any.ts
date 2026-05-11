@@ -836,7 +836,7 @@ function _trackCreateCanceled(mediaType: MediaType): {
 export function destroyLocalDesktopTrackIfExists() {
     return (dispatch: IStore['dispatch'], getState: IStore['getState']) => {
         const videoTrack = getLocalVideoTrack(getState()['features/base/tracks']);
-        const isDesktopTrack = videoTrack && videoTrack.videoType === VIDEO_TYPE.DESKTOP;
+        const isDesktopTrack = videoTrack?.videoType === VIDEO_TYPE.DESKTOP;
 
         if (isDesktopTrack) {
             dispatch(_disposeAndRemoveTracks([ videoTrack.jitsiTrack ]));

@@ -136,7 +136,7 @@ export default class ScreenshotCaptureSummary {
     async sendTimeout() {
         let imageBitmap: ImageBitmap | undefined;
 
-        if (!this._imageCapture.track || this._imageCapture.track.readyState !== 'live') {
+        if (this._imageCapture.track?.readyState !== 'live') {
             logger.warn('Track is in invalid state');
             this.stop();
 

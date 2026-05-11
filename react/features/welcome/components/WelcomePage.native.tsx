@@ -94,23 +94,19 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
         super.componentDidMount();
 
         const {
-            navigation,
-            t
+            navigation
         } = this.props;
 
         navigation.setOptions({
-            headerTitle: t('welcomepage.headerTitle')
+            headerTitle: 'Scrumflow Meet'
         });
 
         navigation.addListener('focus', () => {
-            this._updateRoomName();
+            // No longer updating room name
         });
 
         navigation.addListener('blur', () => {
-            this._clearTimeouts();
-
             this.setState({
-                generatedRoomName: '',
                 insecureRoomName: false,
                 room: ''
             });
